@@ -21,7 +21,8 @@ UL_PRAGMA_WARNINGS_POP
 
 namespace mb::uiw::implQt {
 // do not put in a library, see comment at file start
-// NOLINTNEXTLINE(fuchsia-multiple-inheritance) -- QObject + IProgSettings required for QML-exposed settings object
+// Direct QObject base is required for the QML-exposed settings object; IProgSettings is the abstraction it implements.
+// NOLINTNEXTLINE(misc-multiple-inheritance, fuchsia-multiple-inheritance)
 class CProgSettings
     : public QObject
     , public uiw::IProgSettings {

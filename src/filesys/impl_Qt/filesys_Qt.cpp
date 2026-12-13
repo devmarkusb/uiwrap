@@ -174,9 +174,9 @@ std::string CFileSys_Qt::getSystemPath(uiw::file::IFileSys::ESysPathType type, b
         case ESysPathType::APPDATA_readonly: {
             const auto locations = QStandardPaths::standardLocations(QStandardPaths::AppDataLocation);
             if (locations.count() >= 2)
-                ret = qs2s(locations[1]);
+                ret = qs2s(locations.at(1));
             else if (locations.count() == 1)
-                ret = qs2s(locations[0]);
+                ret = qs2s(locations.at(0));
             else
                 setCurrentPath();
             break;
@@ -199,7 +199,7 @@ std::string CFileSys_Qt::getSystemPath(uiw::file::IFileSys::ESysPathType type, b
         case ESysPathType::FONTS: {
             const auto locations = QStandardPaths::standardLocations(QStandardPaths::FontsLocation);
             if (!locations.isEmpty())
-                ret = qs2s(locations[0]);
+                ret = qs2s(locations.at(0));
             else
                 setCurrentPath();
             break;

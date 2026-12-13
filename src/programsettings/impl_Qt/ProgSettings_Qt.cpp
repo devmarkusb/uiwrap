@@ -126,7 +126,7 @@ std::vector<CProgSettings::TSectionKeyPair> CProgSettings::getAllKeys() const {
         TSectionKeyPair secKey;
         secKey.second = keypath.back();
         if (keypath.size() >= 2)
-            secKey.first = keypath[keypath.size() - 2];
+            secKey.first = keypath.at(keypath.size() - 2);
         retkeys.push_back(secKey);
     }
     return retkeys;
