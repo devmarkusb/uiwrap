@@ -24,6 +24,5 @@ jobs:
   cppcheck:
     uses: devmarkusb/devenv/.github/workflows/cppcheck.yml@main
     with:
-      preset: nix-conan-clang-release
-      use_nix_conan: true
-      nix_packages: cmake ninja pkg-config conan python3 clang cppcheck boost
+      preset: clang-release
+      setup_boost: true
