@@ -20,10 +20,26 @@ concurrency:
   group: cppcheck-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   cppcheck:
-    uses: devmarkusb/devenv/.github/workflows/cppcheck.yml@main
-    with:
-      preset: nix-conan-clang-release
-      use_nix_conan: true
-      nix_packages: cmake ninja pkg-config conan python3 clang cppcheck boost
+    name: cppcheck / full project
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Install Ubuntu dependencies
+        timeout-minutes: 5
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cppcheck libboost-dev
+
+      - name: Run cppcheck
+        timeout-minutes: 10
+        run: ./devenv/scripts/run-cppcheck.sh clang-release

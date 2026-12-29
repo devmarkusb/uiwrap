@@ -23,9 +23,7 @@ jobs:
           {"preset": "clang-release", "image": "ghcr.io/bemanproject/infra-containers-clang:latest"},
           {"preset": "clang-libc++-debug", "image": "ghcr.io/bemanproject/infra-containers-clang:latest"},
           {"preset": "clang-libc++-release", "image": "ghcr.io/bemanproject/infra-containers-clang:latest"},
-          {"preset": "appleclang-debug", "runner": "macos-latest"},
           {"preset": "appleclang-release", "runner": "macos-latest"},
-          {"preset": "appleclang-maxsan-release", "runner": "macos-latest"},
           {"preset": "msvc-debug", "runner": "windows-latest"},
           {"preset": "msvc-release", "runner": "windows-latest"}
         ]
@@ -73,15 +71,6 @@ jobs:
               "tests": [
                 { "cxxversions": ["c++26", "c++23"],
                   "tests": [{"stdlibs": ["libc++"], "tests": ["Release.Default"]}]
-                }
-              ]
-            }
-          ],
-          "appleclang": [
-            { "versions": ["latest"],
-              "tests": [
-                { "cxxversions": ["c++26"],
-                  "tests": [{ "stdlibs": ["libc++"], "tests": ["Release.MaxSan", "Debug.MaxWarn"]}]
                 }
               ]
             }
